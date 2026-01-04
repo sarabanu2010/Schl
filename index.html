@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Personality Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f0f8ff; }
+        h1 { color: #333; text-align: center; }
+        .question { margin-bottom: 15px; }
+        button { padding: 10px 20px; margin: 5px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        #result { margin-top: 20px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>School Personality Test</h1>
+    <p>Answer Yes or No to these 10 questions. At the end, click "Get My Type" to see your personality!</p>
+    
+    <div id="questions">
+        <div class="question">1. Do you feel happy and full of energy after being by yourself instead of with a big group of friends? <button onclick="answer(0, 'yes')">Yes</button><button onclick="answer(0, 'no')">No</button></div>
+        <div class="question">2. Do you like paying attention to real facts and details more than big ideas or dreams? <button onclick="answer(1, 'yes')">Yes</button><button onclick="answer(1, 'no')">No</button></div>
+        <div class="question">3. When you have to choose something, do you think about what's fair and logical more than how people feel? <button onclick="answer(2, 'yes')">Yes</button><button onclick="answer(2, 'no')">No</button></div>
+        <div class="question">4. Do you like having a set plan for your day instead of just going with the flow? <button onclick="answer(3, 'yes')">Yes</button><button onclick="answer(3, 'no')">No</button></div>
+        <div class="question">5. Do you often daydream about what might happen in the future or "what if" things? <button onclick="answer(4, 'yes')">Yes</button><button onclick="answer(4, 'no')">No</button></div>
+        <div class="question">6. In talks with friends, do you share your feelings and care about how others feel? <button onclick="answer(5, 'yes')">Yes</button><button onclick="answer(5, 'no')">No</button></div>
+        <div class="question">7. Do you get tired from being alone and feel better after talking to people? <button onclick="answer(6, 'yes')">Yes</button><button onclick="answer(6, 'no')">No</button></div>
+        <div class="question">8. Do you enjoy doing things with your hands, like building or fixing, more than just thinking or imagining? <button onclick="answer(7, 'yes')">Yes</button><button onclick="answer(7, 'no')">No</button></div>
+        <div class="question">9. Do you decide things based on keeping everyone happy instead of following strict rules? <button onclick="answer(8, 'yes')">Yes</button><button onclick="answer(8, 'no')">No</button></div>
+        <div class="question">10. Do you like changing plans easily and trying new things without a schedule? <button onclick="answer(9, 'yes')">Yes</button><button onclick="answer(9, 'no')">No</button></div>
+    </div>
+    
+    <button onclick="calculateType()">Get My Type</button>
+    <div id="result"></div>
+
+    <script>
+        let answers = new Array(10).fill(null);
+        
+        function answer(index, choice) {
+            answers[index] = choice;
+        }
+        
+        function calculateType() {
+            if (answers.includes(null)) {
+                alert("Please answer all questions!");
+                return;
+            }
+            
+            let ie = (answers[0] === 'yes' ? 1 : 0) + (answers[6] === 'yes' ? 1 : 0);
+            let sn = (answers[1] === 'yes' ? 1 : 0) + (answers[4] === 'yes' ? 1 : 0) + (answers[7] === 'yes' ? 1 : 0);
+            let tf = (answers[2] === 'yes' ? 1 : 0) + (answers[5] === 'yes' ? 1 : 0) + (answers[8] === 'yes' ? 1 : 0);
+            let jp = (answers[3] === 'yes' ? 1 : 0) + (answers[9] === 'yes' ? 1 : 0);
+            
+            let type = (ie >= 1 ? 'I' : 'E') + (sn >= 2 ? 'S' : 'N') + (tf >= 2 ? 'T' : 'F') + (jp >= 1 ? 'J' : 'P');
+            
+            document.getElementById('result').innerText = `Your personality type is: ${type}. This is just for fun—everyone is unique!`;
+        }
+    </script>
+</body>
+</html>
